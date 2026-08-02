@@ -169,10 +169,9 @@ executável com um certificado de assinatura de código (pago) para
 evitar esse aviso.
 
 **Uma tecla configurada não parece fazer nada dentro do jogo**
-Alguns jogos (inclusive o Roblox, dependendo da ação) esperam que a
-tecla fique **pressionada por um tempo** para registrar movimento
-contínuo (como W/A/S/D), enquanto o autoclicker faz um toque rápido
-(pressiona e solta). Teclas de ação única (como números de hotbar)
+Alguns jogos esperam que a tecla fique **pressionada por um tempo** para 
+registrar movimento contínuo (como W/A/S/D), enquanto o autoclicker faz
+um toque rápido (pressiona e solta). Teclas de ação única (como números de hotbar)
 tendem a funcionar melhor com esse tipo de automação. Além disso, jogos
 com sistemas anti-cheat podem ignorar de propósito entradas simuladas
 por software como este.
