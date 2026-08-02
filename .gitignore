@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+
+# --- PyInstaller ---
+build/
+dist/
+*.spec
+
+# --- Inno Setup ---
+*.exe.log
+
+
+# --- Configuração local do usuário (não deve ser versionada) ---
+autoclicker_config.json
+
+# --- Editores / IDEs ---
+.vscode/
+.idea/
+*.swp
+
+# --- Sistema operacional ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Executáveis gerados (deixe apenas o código-fonte no repo) ---
+*.exe
+!AAA_Clicker_Setup.exe
