@@ -1,25 +1,3 @@
-"""
-AAA Clicker - Autoclicker com painel gráfico
------------------------------------------------
-Requisitos (instalar antes de rodar ou compilar):
-    pip install pynput
-
-Como gerar o .exe (no Windows): veja o README.md.
-
-Funcionalidades:
-    - Modo "Clique do mouse": clica um botão do mouse em intervalo configurável.
-    - Modo "Sequência de teclado": pressiona uma sequência de teclas em ordem
-      repetidamente. Cada tecla da sequência é definida clicando no slot e
-      pressionando a tecla desejada (funciona com letras, números, espaço,
-      teclas de função, etc. - não é mais necessário digitar o nome da tecla).
-    - Atalho de iniciar/parar totalmente customizável, incluindo combinações
-      como Shift+F6, Ctrl+Alt+Q, etc. (também definido por captura de tecla).
-    - ESC sempre para a rotina imediatamente, como segurança.
-    - Todas as preferências são salvas automaticamente em
-      "autoclicker_config.json", na mesma pasta do executável/script, e
-      recarregadas na próxima vez que abrir.
-"""
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 import threading
@@ -70,7 +48,6 @@ MODIFIER_KEYS = {
 
 
 def resolve_key(name):
-    """Converte um nome de tecla (string) em objeto Key/KeyCode do pynput."""
     if name is None:
         return None
     name = name.strip().lower()
@@ -97,24 +74,20 @@ class AutoClickerApp:
 
         self.currently_pressed_modifiers = set()
 
-        # Captura de atalho (iniciar/parar)
         self.recording_hotkey = False
         self.recorded_modifiers = set()
         self.recorded_key = None
 
-        # Captura de tecla da sequência (índice do slot em captura, ou None)
         self.recording_sequence_index = None
 
-        # Lista de teclas da sequência (strings, ex: "w", "space", "1")
         self.sequence_keys = list(self.config.get("key_sequence") or [])
-        self.sequence_slot_widgets = []  # lista de (frame, botao)
+        self.sequence_slot_widgets = []
 
         self._build_ui()
         self._start_key_listener()
 
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
 
-    # ---------------- Config ----------------
     def _load_config(self):
         if os.path.exists(CONFIG_PATH):
             try:
@@ -122,7 +95,6 @@ class AutoClickerApp:
                     loaded = json.load(f)
                 cfg = DEFAULT_CONFIG.copy()
                 cfg.update(loaded)
-                # Compatibilidade com configs antigos (key_sequence como string "1,2,3")
                 if isinstance(cfg.get("key_sequence"), str):
                     cfg["key_sequence"] = [k.strip() for k in cfg["key_sequence"].split(",") if k.strip()]
                 return cfg
@@ -155,7 +127,6 @@ class AutoClickerApp:
         self._save_config()
         self.root.destroy()
 
-    # ---------------- UI ----------------
     def _build_ui(self):
         pad = {"padx": 10, "pady": 6}
         cfg = self.config
@@ -188,7 +159,6 @@ class AutoClickerApp:
             ttk.Entry(interval_frame, textvariable=var, width=5).grid(row=0, column=i * 2)
             ttk.Label(interval_frame, text=label).grid(row=0, column=i * 2 + 1, padx=(2, 8))
 
-        # ---- Painel modo mouse ----
         self.mouse_frame = ttk.LabelFrame(outer, text="Configuração do mouse")
         self.mouse_frame.pack(fill="x", pady=(0, 10))
 
@@ -204,7 +174,6 @@ class AutoClickerApp:
                      values=["Único", "Duplo"], state="readonly", width=14
                      ).grid(row=1, column=1, sticky="w", padx=8, pady=(0, 6))
 
-        # ---- Painel modo teclado (captura por clique) ----
         self.keyboard_frame = ttk.LabelFrame(outer, text="Sequência de teclas")
         self.keyboard_frame.pack(fill="x", pady=(0, 10))
 
@@ -220,8 +189,6 @@ class AutoClickerApp:
         ttk.Button(add_frame, text="+ Adicionar tecla", command=self._add_sequence_slot).pack(side="left")
 
         self._rebuild_sequence_ui()
-
-        # ---- Quantidade limitada ----
         self.limited = tk.BooleanVar(value=cfg["limited"])
         ttk.Checkbutton(outer, text="Número fixo de repetições", variable=self.limited,
                          command=self._toggle_count).pack(anchor="w")
@@ -230,7 +197,6 @@ class AutoClickerApp:
                                       state="normal" if cfg["limited"] else "disabled")
         self.count_entry.pack(anchor="w", pady=(2, 10))
 
-        # ---- Atalho customizável ----
         ttk.Label(outer, text="Atalho para iniciar/parar", font=("", 10, "bold")).pack(anchor="w")
         hotkey_frame = ttk.Frame(outer)
         hotkey_frame.pack(anchor="w", pady=(2, 10), fill="x")
@@ -244,7 +210,6 @@ class AutoClickerApp:
         ttk.Button(hotkey_frame, text="Alterar...", command=self._start_hotkey_recording
                    ).pack(side="left", padx=(10, 0))
 
-        # ---- Status + botão ----
         self.status_label = ttk.Label(outer, text="Status: Parado", foreground="red")
         self.status_label.pack(anchor="w", pady=(4, 4))
 
@@ -271,7 +236,6 @@ class AutoClickerApp:
         parts = [m.capitalize() for m in self.hotkey_modifiers] + [self.hotkey_key.upper()]
         return " + ".join(parts)
 
-    # ---------------- Sequência de teclas (UI dinâmica) ----------------
     def _rebuild_sequence_ui(self):
         for frame, _btn in self.sequence_slot_widgets:
             frame.destroy()
@@ -306,7 +270,6 @@ class AutoClickerApp:
     def _add_sequence_slot(self):
         self.sequence_keys.append(None)
         self._rebuild_sequence_ui()
-        # já entra em modo de captura no slot recém-criado
         self._start_sequence_capture(len(self.sequence_keys) - 1)
 
     def _remove_sequence_slot(self, index):
@@ -327,7 +290,6 @@ class AutoClickerApp:
         self.recording_sequence_index = None
         self._rebuild_sequence_ui()
 
-    # ---------------- Gravação de atalho ----------------
     def _start_hotkey_recording(self):
         self.recording_hotkey = True
         self.recorded_modifiers = set()
@@ -343,7 +305,6 @@ class AutoClickerApp:
         self.recording_hotkey = False
         self.hotkey_display_var.set(self._format_hotkey())
 
-    # ---------------- Início/Parada ----------------
     def _get_interval(self):
         try:
             h = float(self.hours.get() or 0)
@@ -433,13 +394,10 @@ class AutoClickerApp:
                 break
             time.sleep(interval)
 
-    # ---------------- Listener global de teclado ----------------
     def _start_key_listener(self):
         def on_press(key):
-            # Captura de tecla para um slot da sequência
             if self.recording_sequence_index is not None:
                 if key == Key.esc:
-                    # ESC cancela a captura em vez de virar tecla da sequência
                     idx = self.recording_sequence_index
                     self.root.after(0, lambda: self._finish_sequence_capture(idx, self.sequence_keys[idx]))
                     return
@@ -449,7 +407,6 @@ class AutoClickerApp:
                     self.root.after(0, lambda: self._finish_sequence_capture(idx, key_name))
                 return
 
-            # Captura de atalho (iniciar/parar)
             if self.recording_hotkey:
                 for name, keyset in MODIFIER_KEYS.items():
                     if key in keyset:
@@ -461,18 +418,15 @@ class AutoClickerApp:
                     self.root.after(0, self._finish_hotkey_recording)
                 return
 
-            # ESC sempre para
             if key == Key.esc:
                 self.root.after(0, self.stop)
                 return
 
-            # Rastreia modificadores pressionados
             for name, keyset in MODIFIER_KEYS.items():
                 if key in keyset:
                     self.currently_pressed_modifiers.add(name)
                     return
 
-            # Verifica se bate com o atalho configurado
             key_name = self._key_to_name(key)
             if key_name == self.hotkey_key and set(self.hotkey_modifiers) == self.currently_pressed_modifiers:
                 self.root.after(0, self.toggle)
