@@ -1,181 +1,159 @@
+<div align="center">
+
 # AAA Clicker
 
-Autoclicker com painel gráfico para Windows. Simula cliques de mouse ou
-sequências de teclas em intervalos configuráveis, com atalho de
-iniciar/parar customizável.
+**A lightweight Windows autoclicker with a graphical interface for mouse clicks and custom keyboard sequences.**
 
-## ⬇️ Download
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Builder](https://img.shields.io/badge/Packaged%20with-PyInstaller%20%26%20Inno%20Setup-4B8BBE?style=for-the-badge)
 
-**[Baixar a versão mais recente (AAA_Clicker_Setup.exe)](https://github.com/Andreicsantana/AAA_Clicker/releases/latest/download/AAA_Clicker_Setup.exe)**
+[**Download Latest Installer (`AAA_Clicker_Setup.exe`)**](https://github.com/Andreicsantana/AAA_Clicker/releases/latest/download/AAA_Clicker_Setup.exe)
 
-Esse link sempre baixa o instalador da última versão publicada — não
-precisa procurar manualmente na página de Releases. Depois de baixar,
-veja a seção [Download e instalação](#download-e-instalação) abaixo
-para o passo a passo.
+</div>
 
-> ⚠️ **Aviso**: usar autoclicker em jogos online pode violar os Termos de
-> Uso da plataforma e resultar em banimento da conta. Use por sua conta e
-> risco, e evite usar em experiências com sistemas anti-cheat ou em modos
-> competitivos.
+> [!WARNING]
+> Using an autoclicker in online games may violate the platform's Terms of Service and result in an account ban. Use at your own risk, and avoid using it in competitive modes or games with anti-cheat systems.
 
 ---
 
-## Índice
+## Table of Contents
 
-- [Download e instalação](#download-e-instalação)
-- [Como usar](#como-usar)
-- [Configurações salvas](#configurações-salvas)
-- [Rodando a partir do código-fonte](#rodando-a-partir-do-código-fonte)
-- [Gerando o executável (.exe)](#gerando-o-executável-exe)
-- [Gerando o instalador (Setup.exe)](#gerando-o-instalador-setupexe)
-- [Solução de problemas](#solução-de-problemas)
-
----
-
-## Download e instalação
-
-Existem duas formas de instalar:
-
-### Opção 1 - Instalador (recomendado)
-
-1. Baixe o `AAA_Clicker_Setup.exe`.
-2. Dê dois cliques para rodar.
-3. O Windows pode mostrar um aviso do SmartScreen ("O Windows protegeu o
-   seu PC") porque o instalador não é assinado digitalmente — isso é
-   normal para programas pequenos/independentes. Clique em **"Mais
-   informações"** → **"Executar assim mesmo"**.
-4. Siga o assistente (você pode escolher criar ou não um atalho na Área
-   de Trabalho).
-5. Pronto — o programa aparece no Menu Iniciar e pode ser desinstalado
-   normalmente por "Aplicativos instalados" do Windows.
-
-### Opção 2 - Executável avulso (portátil)
-
-1. Baixe apenas o `Autoclicker.exe`.
-2. Coloque em qualquer pasta e rode direto, sem instalar nada.
-3. Um arquivo `autoclicker_config.json` será criado ao lado do `.exe` na
-   primeira vez que você fechar o programa — é onde suas preferências
-   ficam salvas.
+- [Features](#features)
+- [Download & Installation](#download--installation)
+- [How to Use](#how-to-use)
+- [Saved Configuration](#saved-configuration)
+- [Running from Source](#running-from-source)
+- [Building the Executable (.exe)](#building-the-executable-exe)
+- [Building the Installer (Setup.exe)](#building-the-installer-setupexe)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
-## Como usar
+## Features
 
-1. **Escolha o modo**:
-   - **Clique do mouse**: clica repetidamente um botão do mouse.
-   - **Sequência de teclado**: pressiona teclas em uma ordem definida por
-     você, repetindo em loop.
-
-2. **Configure o intervalo** entre as ações, em horas / minutos /
-   segundos / milissegundos. Para cliques rápidos, use apenas o campo
-   **ms** (por exemplo, `50 ms` ≈ 20 cliques por segundo).
-
-3. **Modo mouse**: escolha o botão (esquerdo/direito/meio) e se o clique
-   é único ou duplo.
-
-4. **Modo teclado**: clique em **"+ Adicionar tecla"**, depois pressione
-   a tecla real que você quer usar naquele slot (funciona com letras,
-   números, espaço, teclas de função, etc. — não precisa digitar nada).
-   Repita para montar a sequência completa. Clique no **x** abaixo de um
-   slot para removê-lo, ou clique no próprio slot novamente para
-   trocar a tecla.
-
-5. **Número fixo de repetições** (opcional): marque a caixa se quiser
-   que o autoclicker pare sozinho depois de X cliques/teclas, em vez de
-   rodar indefinidamente.
-
-6. **Atalho de iniciar/parar**: por padrão é `Shift + F6`. Clique em
-   **"Alterar..."** e pressione a combinação que quiser (com ou sem
-   Shift/Ctrl/Alt) para definir seu próprio atalho.
-
-7. Clique em **Iniciar** (ou use o atalho) para começar. **ESC** sempre
-   para a rotina imediatamente, não importa o que estiver configurado —
-   use isso como botão de emergência.
+| Feature | Description |
+|---|---|
+| **Mouse Mode** | Simulates single or double clicks on the left, right, or middle mouse button |
+| **Keyboard Sequence Mode** | Presses a custom sequence of keys in a loop (letters, numbers, space, function keys, etc.) |
+| **Flexible Intervals** | Configure delays in hours, minutes, seconds, and milliseconds (e.g., `50 ms` ≈ 20 CPS) |
+| **Repeat Limit** | Run indefinitely or stop automatically after a fixed number of repetitions |
+| **Custom Hotkey** | Start/stop shortcut (default `Shift + F6`), customizable to any key combination |
+| **Emergency Stop** | Pressing `ESC` always stops the routine immediately regardless of the configured hotkey |
+| **Persistent Settings** | Preferences are automatically saved to `autoclicker_config.json` on exit |
 
 ---
 
-## Configurações salvas
+## Download & Installation
 
-Todas as suas preferências (modo, intervalo, sequência de teclas,
-atalho, etc.) são salvas automaticamente em `autoclicker_config.json`,
-na mesma pasta do programa, toda vez que você fecha a janela. Na próxima
-vez que abrir, tudo volta como estava.
+### Option 1 — Installer (Recommended)
 
-Se quiser resetar tudo para o padrão, basta apagar esse arquivo.
+1. Download [**`AAA_Clicker_Setup.exe`**](https://github.com/Andreicsantana/AAA_Clicker/releases/latest/download/AAA_Clicker_Setup.exe).
+2. Double-click the installer to run it.
+3. Windows SmartScreen may show *"Windows protected your PC"* because the installer is not digitally signed. Click **More info** → **Run anyway**.
+4. Follow the setup wizard (you can optionally create a Desktop shortcut).
+5. Once installed, **AAA Clicker** appears in the Start Menu and can be uninstalled via Windows **Installed apps**.
+
+### Option 2 — Standalone Executable (Portable)
+
+1. Download `Autoclicker.exe` from the [Releases](https://github.com/Andreicsantana/AAA_Clicker/releases) page.
+2. Place it in any folder and run it directly — no installation required.
+3. An `autoclicker_config.json` file is created next to the `.exe` the first time you close the app.
 
 ---
 
-## Rodando a partir do código-fonte
+## How to Use
 
-Requer Python 3.10+ instalado.
+1. **Choose a mode**:
+   - **Mouse Click**: repeatedly clicks the selected mouse button.
+   - **Keyboard Sequence**: presses keys in the order you define, repeating in a loop.
+2. **Set the interval** between actions (`hours` / `minutes` / `seconds` / `ms`). For fast clicks, use only the **ms** field.
+3. **Mouse mode**: pick the button (`Left`, `Right`, or `Middle`) and click type (`Single` or `Double`).
+4. **Keyboard mode**: click **"+ Add key"** and press the physical key you want in that slot. Click an existing slot to rebind it, or click the **`x`** below a slot to remove it.
+5. **Fixed repetitions** *(optional)*: check the box to stop automatically after *X* actions.
+6. **Start/Stop hotkey**: defaults to `Shift + F6`. Click **"Change..."** and press any key combination to customize it.
+7. Click **Start** (or press your hotkey) to begin. Press **`ESC`** at any time for an immediate emergency stop.
 
-```
+---
+
+## Saved Configuration
+
+All preferences (mode, interval, key sequence, hotkey, etc.) are automatically saved to `autoclicker_config.json` in the application directory whenever you close the window. Delete this file to reset everything to defaults.
+
+---
+
+## Running from Source
+
+Requires **Python 3.10+**.
+
+```bash
 pip install pynput
 python AAA_Clicker.py
 ```
 
 ---
 
-## Gerando o executável (.exe)
+## Building the Executable (.exe)
 
-```
+```powershell
 pip install pynput pyinstaller
 pyinstaller --onefile --noconsole --name Autoclicker AAA_Clicker.py
 ```
 
-O executável final aparece em `dist\Autoclicker.exe`.
+The compiled executable will be generated at `dist\Autoclicker.exe`.
 
-> Se o comando `pyinstaller` não for reconhecido no PowerShell (comum em
-> instalações do Python vindas da Microsoft Store), rode assim:
-> ```
+> [!TIP]
+> If `pyinstaller` is not recognized in PowerShell (common with Microsoft Store Python installations), run:
+> ```powershell
 > python -m PyInstaller --onefile --noconsole --name Autoclicker AAA_Clicker.py
 > ```
 
 ---
 
-## Gerando o instalador (Setup.exe)
+## Building the Installer (Setup.exe)
 
-O instalador é feito com o [Inno Setup](https://jrsoftware.org/isdl.php)
-(gratuito). O script já está pronto em `installer/setup.iss`.
+The installer is built using [Inno Setup](https://jrsoftware.org/isdl.php) with the script at [`installer/setup.iss`](installer/setup.iss):
 
-1. Instale o Inno Setup.
-2. Gere o `dist\Autoclicker.exe` primeiro (passo anterior).
-3. Abra `installer/setup.iss` com o Inno Setup (ou clique com o botão
-   direito nele → **Compile**).
-4. O instalador final aparece em `installer/Output/AAA_Clicker_Setup.exe`.
-
-Esse instalador cria atalho no Menu Iniciar, atalho opcional na Área de
-Trabalho, e um desinstalador que aparece em "Aplicativos instalados" do
-Windows.
+1. Install **Inno Setup**.
+2. Build `dist\Autoclicker.exe` first (see above).
+3. Open `installer/setup.iss` in Inno Setup (or right-click → **Compile**).
+4. The installer will be output to `installer/Output/AAA_Clicker_Setup.exe`.
 
 ---
 
-## Solução de problemas
+## Troubleshooting
 
-**"pyinstaller não é reconhecido como comando"**
-O Python da Microsoft Store instala scripts numa pasta fora do PATH.
-Use `python -m PyInstaller ...` em vez de `pyinstaller ...`, ou adicione
-a pasta `Scripts` do Python ao PATH do Windows.
+<details>
+<summary><strong>"pyinstaller is not recognized as a command"</strong></summary>
 
-**"Script file ... does not exist" ao rodar o PyInstaller**
-Você não está na pasta onde o arquivo `.py` está salvo. Use `cd` para
-entrar na pasta certa antes de rodar o comando, ou informe o caminho
-completo entre aspas (necessário se o caminho tiver espaços).
+Microsoft Store Python installs scripts in a directory outside `PATH`. Use `python -m PyInstaller ...` instead, or add your Python `Scripts` folder to the Windows `PATH`.
 
-**O Windows Defender/SmartScreen bloqueia o instalador ou o .exe**
-Normal para programas não assinados digitalmente. Clique em "Mais
-informações" → "Executar assim mesmo". Se preferir, você pode assinar o
-executável com um certificado de assinatura de código (pago) para
-evitar esse aviso.
+</details>
 
-**Uma tecla configurada não parece fazer nada dentro do jogo**
-Alguns jogos esperam que a tecla fique **pressionada por um tempo** para 
-registrar movimento contínuo (como W/A/S/D), enquanto o autoclicker faz
-um toque rápido (pressiona e solta). Teclas de ação única (como números de hotbar)
-tendem a funcionar melhor com esse tipo de automação. Além disso, jogos
-com sistemas anti-cheat podem ignorar de propósito entradas simuladas
-por software como este.
+<details>
+<summary><strong>"Script file ... does not exist" when running PyInstaller</strong></summary>
 
-**Quero trocar uma tecla da sequência e ela não muda**
-Clique diretamente no slot da tecla (não no "x") — o botão vai mostrar
-"..." indicando que está esperando você pressionar a nova tecla.
+You are not in the folder containing `AAA_Clicker.py`. Run `cd` into the repository root first, or pass the full path wrapped in quotes.
+
+</details>
+
+<details>
+<summary><strong>Windows Defender / SmartScreen blocks the installer or .exe</strong></summary>
+
+This is expected for unsigned executables. Click **More info** → **Run anyway**. To eliminate the warning for distribution, sign the binary with a code-signing certificate.
+
+</details>
+
+<details>
+<summary><strong>A configured key does nothing inside a game</strong></summary>
+
+Some games require a key to be **held down** for a duration to register continuous movement (e.g., `W`/`A`/`S`/`D`), whereas the autoclicker sends a quick press-and-release tap. Single-action keys (such as hotbar slots) work best. Games with anti-cheat may also block simulated inputs.
+
+</details>
+
+<details>
+<summary><strong>Trying to rebind a key in the sequence doesn't change it</strong></summary>
+
+Click directly on the key slot itself (not the `x` button). The slot will display `...` to indicate it is waiting for your new key press.
+
+</details>
